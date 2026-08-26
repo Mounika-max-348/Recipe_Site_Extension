@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "NutriCanada Community Feedback",
+  "version": "1.0.0",
+  "description": "Rate and comment on Canada Food Guide recipes with community feedback",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/*",
+    "https://*.supabase.co/*",
+    "https://*.openfoodfacts.org/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/*"
+      ],
+      "js": [
+        "config.js",
+        "storage.js",
+        "content.js",
+        "ingredients.js"
+      ],
+      "css": [
+        "content.css",
+        "ingredients.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+
+  "action": {
+    "default_title": "NutriCanada Community Feedback",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

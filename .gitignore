@@ -1,0 +1,16 @@
+# Local Supabase credentials - never commit real values (see config.example.js)
+config.js
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Packaged extension builds
+*.zip
+*.crx
+*.pem

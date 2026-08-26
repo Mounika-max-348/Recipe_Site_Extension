@@ -1,0 +1,648 @@
+/* NutriCanada Community Feedback - social-feed styling
+   (YouTube/Instagram-style comments: avatars, hearts, relative time) */
+
+:root {
+  --nc-primary: #228B22;
+  --nc-primary-dark: #1a6b1a;
+  --nc-primary-light: #34a834;
+  --nc-primary-wash: rgba(34, 139, 34, 0.08);
+  --nc-accent-blue: #0095F6;
+  --nc-voila: #8e1550;
+  --nc-voila-dark: #6d1040;
+  --nc-metro: #e4002b;
+  --nc-metro-dark: #b4001f;
+  --nc-heart: #ED4956;
+  --nc-star: #F5A623;
+  --nc-bg: #fafafa;
+  --nc-card: #ffffff;
+  --nc-border: #eeeeee;
+  --nc-text: #262626;
+  --nc-text-secondary: #737373;
+  --nc-text-tertiary: #a8a8a8;
+  --nc-radius-lg: 16px;
+  --nc-radius-md: 10px;
+  --nc-radius-full: 999px;
+  --nc-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --nc-shadow-card: 0 1px 3px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.08);
+  --nc-shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.nutricanada-feedback-container {
+  position: relative;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.75rem 1.5rem 1.75rem;
+  background-color: var(--nc-card);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-card);
+  font-family: var(--nc-font);
+  color: var(--nc-text);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.nutricanada-feedback-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--nc-primary) 0%, var(--nc-primary-light) 45%, var(--nc-star) 100%);
+}
+
+.nutricanada-feedback-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--nc-primary-dark);
+}
+
+/* --- Rating summary card --- */
+
+.nutricanada-rating-section {
+  background: linear-gradient(135deg, var(--nc-primary-wash) 0%, rgba(245, 166, 35, 0.07) 100%);
+  border: 1px solid rgba(34, 139, 34, 0.15);
+  border-radius: var(--nc-radius-md);
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: box-shadow 0.2s ease;
+}
+
+.nutricanada-rating-section:hover {
+  box-shadow: var(--nc-shadow-soft);
+}
+
+.nutricanada-rating-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.nutricanada-rating-text {
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--nc-primary-dark);
+}
+
+.nutricanada-stars-display {
+  font-size: 1.15rem;
+  letter-spacing: 0.15rem;
+  color: var(--nc-star);
+}
+
+.nutricanada-rating-count {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--nc-text-secondary);
+  margin-top: 0.15rem;
+}
+
+/* --- Buttons --- */
+
+.nutricanada-button {
+  background-color: var(--nc-primary);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--nc-radius-full);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(34, 139, 34, 0.28);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.nutricanada-button:hover {
+  background-color: var(--nc-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 139, 34, 0.35);
+}
+
+.nutricanada-button:active {
+  transform: scale(0.97);
+}
+
+.nutricanada-my-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: white;
+  border: 1px solid rgba(34, 139, 34, 0.25);
+  border-radius: var(--nc-radius-full);
+  padding: 0.5rem 1.1rem;
+}
+
+.nutricanada-my-rating-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--nc-primary);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.nutricanada-my-rating-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--nc-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nutricanada-my-rating-stars {
+  display: block;
+  color: var(--nc-star);
+  font-size: 1rem;
+  letter-spacing: 0.1rem;
+}
+
+.nutricanada-button-secondary {
+  background-color: transparent;
+  color: var(--nc-text-secondary);
+  border: 1px solid var(--nc-border);
+}
+
+.nutricanada-button-secondary:hover {
+  background-color: #f5f5f5;
+  color: var(--nc-text);
+}
+
+.nutricanada-button-small {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+/* --- Comments section --- */
+
+.nutricanada-comments-section {
+  margin-top: 0;
+}
+
+.nutricanada-comments-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.nutricanada-comments-count {
+  font-weight: 700;
+  color: white;
+  background: var(--nc-primary);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--nc-radius-full);
+}
+
+.nutricanada-comments-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+.nutricanada-comment-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 0.6rem;
+  border-bottom: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  margin: 0 -0.6rem;
+  transition: background-color 0.15s ease;
+}
+
+.nutricanada-comment-item:hover {
+  background-color: var(--nc-bg);
+}
+
+.nutricanada-comment-item:last-child {
+  border-bottom: none;
+}
+
+.nutricanada-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px white, 0 1px 4px rgba(16, 24, 40, 0.15);
+}
+
+.nutricanada-avatar-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.72rem;
+}
+
+.nutricanada-comment-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.nutricanada-comment-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.15rem;
+  flex-wrap: wrap;
+}
+
+.nutricanada-comment-user {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--nc-text);
+}
+
+.nutricanada-comment-time {
+  font-size: 0.78rem;
+  color: var(--nc-text-tertiary);
+}
+
+.nutricanada-comment-text {
+  color: var(--nc-text);
+  line-height: 1.45;
+  font-size: 0.92rem;
+  margin: 0 0 0.4rem 0;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.nutricanada-comment-footer {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+.nutricanada-like-btn,
+.nutricanada-reply-btn {
+  background: none;
+  border: none;
+  color: var(--nc-text-secondary);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nutricanada-reply-btn:hover {
+  color: var(--nc-text);
+}
+
+.nutricanada-heart-icon {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+  color: var(--nc-text-tertiary);
+}
+
+.nutricanada-like-btn:hover .nutricanada-heart-icon {
+  transform: scale(1.15);
+}
+
+.nutricanada-like-btn.liked .nutricanada-heart-icon {
+  color: var(--nc-heart);
+  transform: scale(1.1);
+}
+
+.nutricanada-like-btn.liked .nutricanada-like-count {
+  color: var(--nc-heart);
+}
+
+/* --- Replies (indented thread, connector line) --- */
+
+.nutricanada-replies-list {
+  list-style: none;
+  margin: 0.6rem 0 0 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid var(--nc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.nutricanada-reply-item {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nutricanada-reply-user {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--nc-text);
+}
+
+.nutricanada-reply-text {
+  font-size: 0.85rem;
+  color: var(--nc-text);
+  margin-top: 0.1rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.nutricanada-replies-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--nc-accent-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.5rem 0 0.2rem 0;
+  font-family: inherit;
+}
+
+.nutricanada-replies-toggle:hover {
+  text-decoration: underline;
+}
+
+.nutricanada-replies-toggle-line {
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background-color: var(--nc-text-tertiary);
+}
+
+.nutricanada-reply-form-slot:empty {
+  display: none;
+}
+
+.nutricanada-reply-form {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nutricanada-reply-form textarea {
+  flex: 1;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+  min-height: 40px;
+  background: var(--nc-bg);
+}
+
+.nutricanada-reply-form textarea:focus {
+  outline: none;
+  border-color: var(--nc-primary);
+}
+
+.nutricanada-show-more-btn {
+  background: none;
+  border: none;
+  color: var(--nc-accent-blue);
+  padding: 0.5rem 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: block;
+}
+
+.nutricanada-show-more-btn:hover {
+  text-decoration: underline;
+}
+
+/* "Add a comment" as an inline composer-style bar, not a big CTA */
+
+.nutricanada-add-comment-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--nc-bg);
+  border: 1.5px solid var(--nc-border);
+  border-radius: var(--nc-radius-full);
+  padding: 0.7rem 1.2rem;
+  margin-top: 0.75rem;
+  color: var(--nc-text-secondary);
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.nutricanada-add-comment-btn:hover {
+  border-color: var(--nc-primary);
+  color: var(--nc-text);
+  background: white;
+  box-shadow: 0 0 0 3px var(--nc-primary-wash);
+}
+
+/* --- Modals --- */
+
+.nutricanada-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.nutricanada-modal {
+  background-color: white;
+  border-radius: var(--nc-radius-lg);
+  padding: 1.75rem;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.nutricanada-modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem 0;
+  color: var(--nc-text);
+}
+
+.nutricanada-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--nc-text-tertiary);
+  line-height: 1;
+}
+
+.nutricanada-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.nutricanada-form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+  color: var(--nc-text);
+}
+
+.nutricanada-form-input,
+.nutricanada-form-textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: var(--nc-bg);
+}
+
+.nutricanada-form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.nutricanada-form-input:focus,
+.nutricanada-form-textarea:focus {
+  outline: none;
+  border-color: var(--nc-primary);
+  box-shadow: 0 0 0 3px var(--nc-primary-wash);
+  background: white;
+}
+
+.nutricanada-star-rating,
+#star-rating {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 2.1rem;
+  margin: 0.5rem 0;
+}
+
+.nutricanada-star {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease;
+  color: #d9d9d9;
+}
+
+.nutricanada-star:hover,
+.nutricanada-star.active {
+  transform: scale(1.18);
+}
+
+.nutricanada-star.filled {
+  color: var(--nc-star);
+}
+
+.nutricanada-modal-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.nutricanada-modal-buttons .nutricanada-button,
+.nutricanada-modal-buttons .nutricanada-button-secondary {
+  padding: 0.6rem 1.1rem;
+}
+
+.nutricanada-empty-state {
+  text-align: center;
+  padding: 1.75rem 0;
+  color: var(--nc-text-tertiary);
+  font-size: 0.88rem;
+}
+
+.nutricanada-username-hint {
+  font-size: 0.8rem;
+  color: var(--nc-text-secondary);
+  margin-top: -0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nutricanada-feedback-container {
+    padding: 1.1rem;
+    margin: 1rem 0;
+    border-radius: var(--nc-radius-md);
+  }
+
+  .nutricanada-rating-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nutricanada-rating-section .nutricanada-button,
+  .nutricanada-rating-section .nutricanada-my-rating {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nutricanada-modal {
+    width: 94%;
+    padding: 1.4rem;
+  }
+
+  .nutricanada-modal-buttons .nutricanada-button,
+  .nutricanada-modal-buttons .nutricanada-button-secondary {
+    flex: 1;
+  }
+
+  #star-rating {
+    font-size: 1.9rem;
+  }
+}
+
+/* Print */
+@media print {
+  .nutricanada-feedback-container {
+    break-inside: avoid;
+  }
+
+  .nutricanada-button,
+  .nutricanada-add-comment-btn,
+  .nutricanada-like-btn,
+  .nutricanada-reply-btn {
+    display: none;
+  }
+}

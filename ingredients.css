@@ -1,0 +1,373 @@
+/* NutriCanada Ingredient Information
+   Styles the clickable ingredient list items and the ingredient popup.
+   Reuses the same CSS variables and .nutricanada-modal/.nutricanada-button
+   base classes defined in content.css - loaded together in manifest.json. */
+
+.nutricanada-ingredient-item {
+  list-style: none;
+}
+
+.nutricanada-ingredient-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem;
+  margin: 0 -0.5rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nutricanada-ingredient-btn:hover {
+  background-color: var(--nc-primary-wash, rgba(34, 139, 34, 0.08));
+}
+
+.nutricanada-ingredient-emoji {
+  flex: none;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.nutricanada-ingredient-text {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--nc-text-tertiary, #a8a8a8);
+  text-underline-offset: 3px;
+}
+
+.nutricanada-ingredient-btn:hover .nutricanada-ingredient-text {
+  text-decoration-style: solid;
+  text-decoration-color: var(--nc-primary, #228B22);
+  color: var(--nc-primary-dark, #1a6b1a);
+}
+
+/* --- Product popup (large, scrollable) --- */
+
+.nutricanada-product-popup {
+  max-width: 720px;
+  width: 92vw;
+}
+
+.nutricanada-selected-ingredient {
+  font-size: 0.88rem;
+  color: var(--nc-text, #262626);
+  margin: -0.6rem 0 0.15rem 0;
+}
+
+.nutricanada-ingredient-source {
+  font-size: 0.78rem;
+  color: var(--nc-text-tertiary, #a8a8a8);
+  margin-bottom: 1rem;
+}
+
+.nutricanada-products-header {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nc-text, #262626);
+  padding-top: 0.85rem;
+  margin-bottom: 0.75rem;
+  border-top: 1px solid var(--nc-border, #eeeeee);
+}
+
+.nutricanada-products-slot {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.nutricanada-ingredient-loading,
+.nutricanada-ingredient-empty {
+  font-size: 0.85rem;
+  color: var(--nc-text-tertiary, #a8a8a8);
+  padding: 1.25rem 0;
+  text-align: center;
+}
+
+.nutricanada-search-fallback-note {
+  font-size: 0.78rem;
+  color: var(--nc-text-tertiary, #a8a8a8);
+  font-style: italic;
+  margin-bottom: 0.6rem;
+}
+
+.nutricanada-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.nutricanada-product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--nc-border, #eeeeee);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--nc-card, #ffffff);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.nutricanada-product-card:hover {
+  box-shadow: var(--nc-shadow-soft, 0 1px 2px rgba(16, 24, 40, 0.05));
+  transform: translateY(-1px);
+}
+
+.nutricanada-product-card-image {
+  height: 110px;
+  background: var(--nc-bg, #fafafa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nutricanada-product-card-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nutricanada-product-card-image-fallback {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.nutricanada-product-card-body {
+  padding: 0.65rem 0.75rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.nutricanada-product-card-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nc-text, #262626);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nutricanada-product-card-brand {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--nc-primary-dark, #1a6b1a);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.nutricanada-product-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+/* Official Nutri-Score letter colors */
+.nutricanada-nutriscore {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: white;
+  white-space: nowrap;
+}
+
+.nutricanada-nutriscore-a { background-color: #038141; }
+.nutricanada-nutriscore-b { background-color: #85BB2F; }
+.nutricanada-nutriscore-c { background-color: #FECB02; color: #4a3c00; }
+.nutricanada-nutriscore-d { background-color: #EE8100; }
+.nutricanada-nutriscore-e { background-color: #E63E11; }
+
+.nutricanada-nutriscore-unknown,
+.nutricanada-nova-unknown {
+  background: none;
+  border: 1px dashed var(--nc-border, #eeeeee);
+  color: var(--nc-text-tertiary, #a8a8a8);
+  font-weight: 600;
+}
+
+.nutricanada-nova {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: white;
+  white-space: nowrap;
+}
+
+.nutricanada-nova-1 { background-color: var(--nc-primary, #228B22); }
+.nutricanada-nova-2 { background-color: #85BB2F; }
+.nutricanada-nova-3 { background-color: #EE8100; }
+.nutricanada-nova-4 { background-color: #E63E11; }
+
+.nutricanada-off-link {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--nc-accent-blue, #0095F6);
+  text-decoration: none;
+}
+
+.nutricanada-off-link:hover {
+  text-decoration: underline;
+}
+
+.nutricanada-load-more-btn {
+  display: block;
+  margin: 0.9rem auto 0.2rem;
+  padding: 0.5rem 1.4rem;
+}
+
+.nutricanada-ingredient-shopping {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--nc-border, #eeeeee);
+}
+
+.nutricanada-shop-btn {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--nc-radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.nutricanada-shop-btn:active {
+  transform: scale(0.97);
+}
+
+/* Voil\00e0 by Sobeys brand color - deep berry/plum */
+.nutricanada-shop-btn-voila {
+  background-color: var(--nc-voila, #8e1550);
+  color: white;
+  box-shadow: 0 2px 8px rgba(142, 21, 80, 0.3);
+}
+
+.nutricanada-shop-btn-voila:hover {
+  background-color: var(--nc-voila-dark, #6d1040);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(142, 21, 80, 0.38);
+}
+
+/* Metro brand color - signature red */
+.nutricanada-shop-btn-metro {
+  background-color: var(--nc-metro, #e4002b);
+  color: white;
+  box-shadow: 0 2px 8px rgba(228, 0, 43, 0.28);
+}
+
+.nutricanada-shop-btn-metro:hover {
+  background-color: var(--nc-metro-dark, #b4001f);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(228, 0, 43, 0.35);
+}
+
+/* Preferred-store row: "Prefer one store? [Always use Voila] [Always use
+   Metro] [Ask me each time]" - shown once, above the two equal buttons,
+   until the user picks one (see Louis's mentor feedback in ingredients.js). */
+.nutricanada-shop-remember-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--nc-text-muted, #6b6b6b);
+}
+
+.nutricanada-shop-remember-link {
+  background: none;
+  border: none;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--nc-primary, #2a6f4b);
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.nutricanada-shop-remember-link:hover {
+  background-color: var(--nc-hover-bg, rgba(0, 0, 0, 0.05));
+}
+
+/* Once a preference is set: one primary button + a smaller "or search on
+   the other store" link + a "Change" control, instead of two equal
+   buttons every single time an ingredient is clicked.
+   The base .nutricanada-ingredient-shopping rule above is a row flexbox
+   (built for the two-equal-buttons layout) - this variant needs its own
+   column layout, or the full-width button and the alt-row link end up
+   squeezed into the same row and overlapping each other. */
+.nutricanada-ingredient-shopping-single {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nutricanada-ingredient-shopping-single .nutricanada-shop-btn {
+  flex: none;
+  display: block;
+  width: 100%;
+}
+
+.nutricanada-shop-alt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.nutricanada-shop-alt-link {
+  color: var(--nc-text-muted, #6b6b6b);
+  text-decoration: underline;
+}
+
+.nutricanada-shop-change-btn {
+  background: none;
+  border: none;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.78rem;
+  color: var(--nc-text-muted, #6b6b6b);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .nutricanada-product-popup {
+    width: 94vw;
+  }
+
+  .nutricanada-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutricanada-ingredient-shopping {
+    flex-direction: column;
+  }
+
+  .nutricanada-shop-remember-row {
+    font-size: 0.75rem;
+  }
+}
