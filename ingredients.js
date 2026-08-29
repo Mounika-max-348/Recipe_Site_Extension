@@ -333,6 +333,15 @@ function initializeIngredientList() {
 const NC_OFF_SEARCH_ENDPOINT = 'https://ca.openfoodfacts.org/cgi/search.pl';
 const NC_PAGE_SIZE = 8;
 
+// How many raw OFF results to pull per request BEFORE the ncIsRelevant
+// filter runs. OFF sorts by popularity (unique_scans_n), so the true
+// match for an ingredient isn't always in the first 8 most-scanned
+// items - fetching a bigger pool per request gives the strict filter
+// more to actually find a real match within, at no extra request cost
+// (still one HTTP call per candidate/page - just a bigger page_size).
+// Display pagination (NC_PAGE_SIZE, "Load more") is unaffected.
+const NC_FETCH_POOL_SIZE = 24;
+
 /** query -> { pages: NcProduct[][], hasMore: boolean } */
 const ncProductCache = new Map();
 
@@ -402,18 +411,54 @@ function ncEscapeRegex(s) {
  */
 const NC_MAX_EXTRA_NAME_WORDS = 2;
 
+/**
+ * Strips a single trailing "s" so the relevance regex below can match
+ * a query word against a product name regardless of which one is
+ * singular/plural ("chickpeas" query vs "Chickpea Snack" product name,
+ * as well as the already-handled "almond" query vs "Almonds" product).
+ * Deliberately simple (no real stemming library) - good enough for the
+ * common grocery-noun case, not a general-purpose stemmer.
+ */
+function ncSingularize(w) {
+  return w.replace(/s$/i, '');
+}
+
 function ncIsRelevant(p, queryWords) {
   const name = (p.product_name || '').toLowerCase().trim();
   if (!name || !queryWords.length) return false;
 
-  const allPresent = queryWords.every(w =>
-    new RegExp(`\\b${ncEscapeRegex(w)}s?\\b`, 'i').test(name)
-  );
+  const allPresent = queryWords.every(w => {
+    const stem = ncSingularize(w);
+    return new RegExp(`\\b${ncEscapeRegex(stem)}s?\\b`, 'i').test(name);
+  });
   if (!allPresent) return false;
 
   const nameWordCount = name.split(/\s+/).filter(Boolean).length;
   const extraWords = nameWordCount - queryWords.length;
   return extraWords <= NC_MAX_EXTRA_NAME_WORDS;
+}
+
+/**
+ * Same relevance test as ncIsRelevant, but returns how many "extra"
+ * words the product name has beyond the query (lower = closer match)
+ * instead of a plain boolean, or null if it isn't relevant at all.
+ * Used to rank an already-filtered result set so the tightest match
+ * ("Sea Salt" for a "salt" search) sorts ahead of a looser one that
+ * still passed the threshold ("Fine Kosher Salt Flakes").
+ */
+function ncRelevanceScore(p, queryWords) {
+  const name = (p.product_name || '').toLowerCase().trim();
+  if (!name || !queryWords.length) return null;
+
+  const allPresent = queryWords.every(w => {
+    const stem = ncSingularize(w);
+    return new RegExp(`\\b${ncEscapeRegex(stem)}s?\\b`, 'i').test(name);
+  });
+  if (!allPresent) return null;
+
+  const nameWordCount = name.split(/\s+/).filter(Boolean).length;
+  const extraWords = nameWordCount - queryWords.length;
+  return extraWords <= NC_MAX_EXTRA_NAME_WORDS ? extraWords : null;
 }
 
 /**
@@ -506,7 +551,7 @@ async function fetchIngredientProducts(query, page, attempt) {
     action: 'process',
     json: '1',
     page: String(page),
-    page_size: String(NC_PAGE_SIZE),
+    page_size: String(NC_FETCH_POOL_SIZE),
     sort_by: 'unique_scans_n'
   });
 
@@ -554,11 +599,15 @@ async function fetchIngredientProducts(query, page, attempt) {
 
   const items = rawProducts
     .filter(p => p && p.product_name)
-    .filter(p => (queryWords.length ? ncIsRelevant(p, queryWords) : true))
-    .map(ncMapProduct);
+    .map(p => ({ p, score: queryWords.length ? ncRelevanceScore(p, queryWords) : 0 }))
+    .filter(({ score }) => score !== null)
+    // Closest match first (fewest extra words beyond the query), tied
+    // matches keep OFF's own popularity order since Array#sort is stable.
+    .sort((a, b) => a.score - b.score)
+    .map(({ p }) => ncMapProduct(p));
 
   const totalCount = Number(data.count) || 0;
-  const hasMore = page * NC_PAGE_SIZE < totalCount;
+  const hasMore = page * NC_FETCH_POOL_SIZE < totalCount;
 
   return { items, hasMore };
 }
@@ -883,4 +932,21 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeIngredientFeature);
 } else {
   initializeIngredientFeature();
+}
+
+// ============================================================
+// Test hook - CommonJS export for the Jest suite (tests/).
+// `module` doesn't exist in a browser content-script context, so this
+// block is a complete no-op there; it only runs under Node/Jest.
+// ============================================================
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    normalizeIngredient, ncCapitalize, generateSearchQuery,
+    generateVoilaUrl, generateMetroUrl, ingredientEmoji,
+    ncIsValidGrade, ncIsValidNova, ncMapProduct, ncEscapeRegex,
+    ncIsRelevant, ncRelevanceScore, ncSingularize, buildSearchCandidates, ncGetStorePref, ncSetStorePref,
+    ncRenderShoppingSection,
+    // Network/retry layer - added for tests/network-retry.test.js
+    fetchIngredientProducts, fetchWithFallback, ncBackgroundFetch, ncDelay
+  };
 }

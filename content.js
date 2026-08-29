@@ -626,3 +626,15 @@ if (document.readyState === 'loading') {
 } else {
   initializeExtension();
 }
+
+// ============================================================
+// Test hook - CommonJS export for the Jest suite (tests/).
+// No-op in the real browser content-script context (module is undefined
+// there); only active under Node/Jest.
+// ============================================================
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    avatarColor, initials, formatRelativeTime, avatarHTML, escapeHtml,
+    isRecipePage, generateStarsDisplay, generateCommentsHTML, renderFeedbackHTML
+  };
+}

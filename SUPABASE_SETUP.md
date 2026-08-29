@@ -1,16 +1,8 @@
 # Connecting the extension to Supabase
 
-## 1. Create your config.js
+## 1. Fill in your credentials
 
-**Required before you can load the extension at all** - `manifest.json`
-lists `config.js` as a content script, so Chrome will refuse to load the
-unpacked extension until this file exists.
-
-```bash
-cp config.example.js config.js
-```
-
-Then open `config.js` and fill in:
+Open `storage.js` and set these two constants near the top:
 
 ```js
 const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
@@ -20,8 +12,6 @@ const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
 Find both in the Supabase dashboard: **Project Settings -> API**.
 Use the **anon / public** key, never the `service_role` key (that one
 must never ship in client-side code).
-
-`config.js` is gitignored - it's your own local file, never committed.
 
 ## 2. Row Level Security (required)
 

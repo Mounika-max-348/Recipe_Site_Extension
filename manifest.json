@@ -32,7 +32,6 @@
         "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/*"
       ],
       "js": [
-        "config.js",
         "storage.js",
         "content.js",
         "ingredients.js"

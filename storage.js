@@ -13,11 +13,13 @@
 //   Comments_json  [{ id, name, comment, created_at, likes, replies }, ...]
 //
 // SETUP (required before this works):
-// 1. Copy config.example.js -> config.js and fill in SUPABASE_URL and
-//    SUPABASE_ANON_KEY (see SUPABASE_SETUP.md). config.js is loaded
-//    before this file (manifest.json content_scripts order), the same
-//    way content.js's utilities are already shared with ingredients.js
-//    in this same content-script world - no import/export needed.
+// 1. Fill in SUPABASE_URL and SUPABASE_ANON_KEY below.
+//    Supabase dashboard -> Project Settings -> API -> "Project URL" and
+//    "anon public" key. The anon key is meant to be shipped in client
+//    code like this - it's not a secret - but it only works once you've
+//    set Row Level Security policies on `recipes` that allow the `anon`
+//    role to SELECT and UPDATE. Without those policies every request
+//    below will fail with a permissions error.
 // 2. Add your project's domain to host_permissions in manifest.json
 //    (already set to the wildcard https://*.supabase.co/*, which covers
 //    standard hosted Supabase projects).
@@ -30,6 +32,9 @@
 // becomes a real problem, the fix is a Postgres function (RPC) that
 // appends to the JSONB column server-side in a single statement -
 // happy to add that if you want it later.
+
+const SUPABASE_URL = "https://aaxoxdenpvhaedeptrob.supabase.co"; // <-- fill in
+const SUPABASE_ANON_KEY = "sb_publishable_sMK5qpWUs5TGnoLmWusk8w_ouFubE3L";
 
 const SUPABASE_HEADERS = {
   apikey: SUPABASE_ANON_KEY,
@@ -269,3 +274,16 @@ const RecipeStorage = {
     _clearCache(url);
   }
 };
+
+// ============================================================
+// Test hook - CommonJS export for the Jest suite (tests/).
+// No-op in the real browser content-script context (module is undefined
+// there); only active under Node/Jest.
+// ============================================================
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    _parseArray, _round1, _genId, _toDisplayComment, _clearCache,
+    // Read-modify-write layer - added for tests/storage-write-cycle.test.js
+    _fetchRow, _patchRow, RecipeStorage, RECIPES_ENDPOINT
+  };
+}
